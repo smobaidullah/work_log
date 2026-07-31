@@ -1,0 +1,7 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {"platforms":{"android":{"default":{"projectId":"worklog-demo-app","appId":"1:374062135552:android:2b3232bbab0b354e055be5","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"worklog-demo-app","configurations":{"android":"1:374062135552:android:2b3232bbab0b354e055be5","web":"1:374062135552:web:a68c39f85e5f7cb1055be5","windows":"1:374062135552:web:52de35eafbbc3a9a055be5"}}}}}
+}

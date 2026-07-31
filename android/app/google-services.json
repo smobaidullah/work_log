@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "374062135552",
+    "project_id": "worklog-demo-app",
+    "storage_bucket": "worklog-demo-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:374062135552:android:2b3232bbab0b354e055be5",
+        "android_client_info": {
+          "package_name": "com.example.worklog"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAvSD0_BEUFp1eFzWqLT3nl1m4l3Yd0Hus"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
