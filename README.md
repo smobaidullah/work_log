@@ -1,16 +1,31 @@
-# flutter_application_1
+# Work Log
 
-A new Flutter project.
+Cross-platform time-tracking app for construction site crews, with admin approval workflows and a Firebase backend.
+
+**Live demo:** https://worklog-demo-app.web.app
+
+## The problem
+
+Construction crews need a simple way to log hours worked per site/activity. Site admins need to review, approve, correct, and export those hours without manual paperwork or spreadsheets — and without giving up control over what counts as "official" hours.
+
+## What it does
+
+Two roles sharing one Firebase backend:
+
+- **Employees** clock time against configurable site "activities," see their own monthly log, and export it to Excel.
+- **Admins** see a live master log across all workers, approve or edit any entry, manage staff accounts and site/activity definitions, and export any worker's month to Excel.
+- Shifts that cross midnight are automatically split into two dated log entries so daily totals stay accurate.
+- Editing an already-approved entry automatically resets it to "pending approval," so admins always see what actually changed.
+
+## Tech
+
+Flutter (Android/iOS/Windows/web from one codebase), Firebase Authentication, Cloud Firestore, the `excel` package for exports.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+```
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+See `CLAUDE.md` for architecture notes.
