@@ -1,4 +1,21 @@
 {
-  "indexes": [],
+  "indexes": [
+    {
+      "collectionGroup": "work_logs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "workerId", "order": "ASCENDING" },
+        { "fieldPath": "dateObject", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "work_logs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "workerName", "order": "ASCENDING" },
+        { "fieldPath": "dateObject", "order": "ASCENDING" }
+      ]
+    }
+  ],
   "fieldOverrides": []
 }

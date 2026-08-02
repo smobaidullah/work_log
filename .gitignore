@@ -1,6 +1,9 @@
 # Claude Code local settings
 .claude/settings.local.json
 
+# Firebase CLI local cache
+.firebase/
+
 # Miscellaneous
 *.class
 *.log

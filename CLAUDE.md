@@ -43,6 +43,10 @@ Older documents in `work_logs`/`sites` may still carry now-unused `tg*` fields (
 
 Almost all Firestore reads/writes go through raw `Map<String, dynamic>` and `StreamBuilder<QuerySnapshot>` calls inline in each screen — there is no repository/service layer.
 
+### Composite indexes are required and version-controlled
+
+`employee_dashboard.dart` and `admin_worker_logs.dart` query `work_logs` with an equality filter on `workerId` plus a range/orderBy on `dateObject`; `admin_home.dart` does the same with `workerName` when `filterName` is set. Firestore requires a composite index for equality+range combos like this — without one, the query fails with `FAILED_PRECONDITION`, and since none of these `StreamBuilder`s check `snapshot.hasError`, the UI just spins forever with no visible error (this bit us once on a freshly created Firebase project — the write succeeded, but the read silently never resolved). The two required indexes are defined in `firestore.indexes.json` and deployed via `firebase deploy --only firestore:indexes` — keep it in sync if you add new equality+range query combos on `work_logs`.
+
 ### No model layer — work logs are raw Firestore maps
 
 There is no `WorkLog` class (an earlier, unused `lib/models/work_log_model.dart` was deleted). Every screen reads/writes `work_logs` documents directly as `Map<String, dynamic>`. The activity-name field is called `workType` everywhere it's written (`add_work_page.dart`, `employee_dashboard.dart`'s edit dialog, `admin_worker_logs.dart`'s edit dialog); `admin_home.dart`'s Excel export and DataTable read `data['siteName'] ?? data['workType']` defensively, but `siteName` is never actually written by any screen — treat `workType` as the real field name.

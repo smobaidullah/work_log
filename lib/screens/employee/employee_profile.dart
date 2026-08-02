@@ -101,7 +101,9 @@ class _EmployeeProfilePageState extends State<EmployeeProfilePage> {
     if (result == null || result.length < 6) {
       if (result != null && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Password must be at least 6 characters")),
+          const SnackBar(
+            content: Text("Password must be at least 6 characters"),
+          ),
         );
       }
       return;
@@ -118,9 +120,9 @@ class _EmployeeProfilePageState extends State<EmployeeProfilePage> {
       final message = e.code == 'requires-recent-login'
           ? "Please log out and log back in, then try again."
           : (e.message ?? "Could not update password");
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message), backgroundColor: Colors.red));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message), backgroundColor: Colors.red),
+      );
     }
   }
 
