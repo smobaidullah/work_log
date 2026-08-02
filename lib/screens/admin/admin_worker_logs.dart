@@ -520,7 +520,7 @@ class _AdminWorkerLogsPageState extends State<AdminWorkerLogsPage> {
                           ),
                         ),
                         Text(
-                          "${(totalActual / 60).toStringAsFixed(1)}h",
+                          formatDurationMinutes(totalActual.round()),
                           style: const TextStyle(
                             color: Colors.indigo,
                             fontSize: 20,

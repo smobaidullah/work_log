@@ -619,7 +619,7 @@ class _EmployeeDashboardPageState extends State<EmployeeDashboardPage> {
                           ),
                         ),
                         Text(
-                          "${(totalActualMins / 60).toStringAsFixed(2)} Hours",
+                          formatDurationMinutes(totalActualMins),
                           style: const TextStyle(
                             color: Colors.indigo,
                             fontSize: 24,

@@ -217,7 +217,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
                   children: [
                     _SummaryItem(
                       label: "Actual",
-                      value: "${(totalActualMins / 60).toStringAsFixed(1)}h",
+                      value: formatDurationMinutes(totalActualMins.round()),
                       color: Colors.indigo,
                     ),
                     ElevatedButton.icon(
